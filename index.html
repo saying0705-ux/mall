@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NE능률 자사몰 직거래 3대 과제 — 뉴스텍 이전·이후 실행 준비 보고</title>
+<style>
+:root{
+  --ink:#0B1020; --ink-2:#3A4252; --ink-3:#6B7280; --ink-4:#9CA3AF;
+  --line:#E6E8EC; --line-lt:#F2F3F5; --paper:#F7F7F4; --white:#FFFFFF;
+  --accent:#1246E6; --accent-2:#3B6BFF; --accent-t:#EEF2FE;
+  --green:#0E9F6E; --green-t:#ECFDF5;
+  --amber:#C2780C; --amber-t:#FFFBEB;
+  --red:#DC2626; --red-t:#FEF2F2;
+  --teal:#0F766E; --teal-t:#F0FDFA;
+  --purple:#7C3AED;
+  --navy1:#0B1228; --navy2:#142a63; --navy3:#1d3a86;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Pretendard','Malgun Gothic','맑은 고딕',Apple SD Gothic Neo,sans-serif;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+
+/* HEADER */
+.header{position:sticky;top:0;z-index:300;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.header-inner{width:100%;max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:54px;}
+.header-logo{font-size:14.5px;font-weight:800;letter-spacing:-.4px;color:var(--ink);display:flex;align-items:center;gap:9px;}
+.header-logo::before{content:'';display:inline-block;width:9px;height:9px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:50%;}
+.header-meta{font-size:11px;color:var(--ink-3);font-weight:500;}
+
+/* TAB NAV */
+.tabnav{position:sticky;top:54px;z-index:200;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.tabnav-inner{max-width:1160px;margin:0 auto;padding:0 32px;display:flex;gap:0;overflow-x:auto;}
+.tn{padding:0 17px;height:46px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;color:var(--ink-3);border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s;display:flex;align-items:center;gap:7px;}
+.tn .tn-num{font-size:10px;font-weight:800;color:var(--ink-4);font-variant-numeric:tabular-nums;}
+.tn:hover{color:var(--ink);}
+.tn.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:700;}
+.tn.on .tn-num{color:var(--accent);}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px 110px;}
+.panel{display:none;}
+.panel.on{display:block;animation:fade .35s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+/* ───── COVER ───── */
+.cover{position:relative;margin:32px 0 8px;border-radius:22px;overflow:hidden;background:radial-gradient(120% 140% at 85% 0%,var(--navy3) 0%,var(--navy2) 42%,var(--navy1) 100%);color:#EAF0FF;padding:54px 56px 48px;}
+.cover::after{content:'';position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(59,107,255,.45),transparent 62%);}
+.cover::before{content:'';position:absolute;left:-60px;bottom:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.22),transparent 62%);}
+.cover-in{position:relative;z-index:2;}
+.cv-kicker{font-size:11px;font-weight:800;letter-spacing:3px;color:#9FC0FF;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.cv-kicker::before{content:'';width:30px;height:2px;background:#5B86FF;border-radius:2px;}
+.cv-title{font-size:clamp(28px,4.4vw,50px);font-weight:900;line-height:1.14;letter-spacing:-1.2px;margin-bottom:22px;}
+.cv-title .hl{background:linear-gradient(120deg,#7FA8FF,#C4B5FD);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.cv-sub{font-size:15.5px;color:#C3D0EC;line-height:1.85;max-width:680px;margin-bottom:30px;}
+.cv-badges{display:flex;gap:10px;flex-wrap:wrap;}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:8px 15px;border-radius:30px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#EAF0FF;backdrop-filter:blur(4px);}
+.badge.stamp{background:linear-gradient(135deg,#0E9F6E,#0b8059);border-color:transparent;}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#7FA8FF;}
+.badge.stamp .dot{background:#D1FAE5;}
+.cv-meta{position:relative;z-index:2;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:flex;gap:32px;flex-wrap:wrap;font-size:12px;color:#9FB2D6;}
+.cv-meta b{color:#EAF0FF;font-weight:700;}
+
+/* SECTION HEADINGS */
+.sec-lbl{font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-4);margin:52px 0 18px;display:flex;align-items:center;gap:12px;}
+.sec-lbl::after{content:'';flex:1;height:1px;background:var(--line);}
+.sec-lbl .n{color:var(--accent);}
+
+.t-intro{padding:44px 0 30px;border-bottom:1px solid var(--line);margin-bottom:8px;}
+.t-intro .eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+.t-intro h2{font-size:clamp(22px,2.8vw,32px);font-weight:900;line-height:1.22;letter-spacing:-.6px;color:var(--ink);margin-bottom:14px;}
+.t-intro .sub{font-size:14.5px;color:var(--ink-3);max-width:760px;line-height:1.85;}
+
+/* BIG STATEMENT */
+.statement{margin:18px 0;background:var(--white);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:26px 30px;box-shadow:0 1px 2px rgba(11,16,32,.03);}
+.statement .q{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--accent);text-transform:uppercase;margin-bottom:10px;}
+.statement .a{font-size:clamp(17px,2vw,22px);font-weight:800;line-height:1.5;letter-spacing:-.3px;color:var(--ink);}
+.statement .a em{font-style:normal;color:var(--accent);}
+
+/* PHASE TIMELINE */
+.timeline{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0;}
+.tl-col{padding:24px 24px 26px;border-right:1px solid var(--line);position:relative;}
+.tl-col:last-child{border-right:none;}
+.tl-col .ph{font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--ink-4);margin-bottom:6px;}
+.tl-col .ti{font-size:18px;font-weight:900;color:var(--ink);letter-spacing:-.4px;margin-bottom:4px;}
+.tl-col .td{font-size:12.5px;color:var(--ink-3);line-height:1.65;}
+.tl-col.now{background:linear-gradient(180deg,var(--green-t),#fff);}
+.tl-col.now .ph{color:var(--green);}
+.tl-col.mid{background:linear-gradient(180deg,var(--amber-t),#fff);}
+.tl-col.mid .ph{color:var(--amber);}
+.tl-col.aft{background:linear-gradient(180deg,var(--accent-t),#fff);}
+.tl-col.aft .ph{color:var(--accent);}
+
+/* READINESS GRID (NOW vs AFTER) */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;}
+.sp-card{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.sp-h{padding:16px 22px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--line);}
+.sp-h .tag{font-size:10px;font-weight:800;letter-spacing:1px;padding:4px 10px;border-radius:20px;text-transform:uppercase;}
+.sp-h.now .tag{background:var(--green-t);color:var(--green);}
+.sp-h.aft .tag{background:var(--accent-t);color:var(--accent);}
+.sp-h .ht{font-size:15.5px;font-weight:800;color:var(--ink);}
+.sp-b{padding:8px 0;}
+.li{display:grid;grid-template-columns:24px 1fr;gap:0;padding:11px 22px;border-bottom:1px solid var(--line-lt);align-items:start;}
+.li:last-child{border-bottom:none;}
+.li .mk{font-size:13px;line-height:1.5;}
+.li .mk.done{color:var(--green);}
+.li .mk.wait{color:var(--amber);}
+.li .tx{font-size:13px;color:var(--ink-2);line-height:1.65;}
+.li .tx b{color:var(--ink);}
+
+/* STATUS PILL */
+.pill{display:inline-block;padding:2px 9px;border-radius:5px;font-size:10px;font-weight:800;background:var(--line-lt);color:var(--ink-3);white-space:nowrap;letter-spacing:.2px;}
+.pill.hi{background:var(--accent-t);color:var(--accent);}
+.pill.g{background:var(--green-t);color:var(--green);}
+.pill.a{background:var(--amber-t);color:var(--amber);}
+.pill.r{background:var(--red-t);color:var(--red);}
+.pill.t{background:var(--teal-t);color:var(--teal);}
+
+/* BLOCK / GRIDS */
+.block{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-bottom:14px;}
+.block-head{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px;padding-bottom:11px;border-bottom:1px solid var(--line-lt);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px;}
+
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead th{padding:10px 14px;text-align:left;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-3);border-bottom:2px solid var(--ink);}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--line-lt);color:var(--ink-2);vertical-align:top;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:var(--paper);}
+td strong{color:var(--ink);}
+
+.note{border-left:3px solid var(--ink);padding:15px 19px;font-size:13px;color:var(--ink-2);margin-bottom:14px;background:var(--white);border-radius:0 8px 8px 0;line-height:1.85;}
+.note.accent{border-color:var(--accent);background:var(--accent-t);}
+.note.warn{border-color:var(--amber);background:var(--amber-t);}
+.note.ok{border-color:var(--green);background:var(--green-t);}
+.note strong{display:block;font-size:12px;color:var(--ink);margin-bottom:5px;letter-spacing:.3px;}
+
+.steps-inline{display:flex;gap:0;align-items:stretch;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px;}
+.si{flex:1;padding:19px 12px;text-align:center;border-right:1px solid var(--line);}
+.si:last-child{border-right:none;}
+.si-n{width:28px;height:28px;border-radius:50%;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 11px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));}
+.si-title{font-size:12px;font-weight:800;color:var(--ink);margin-bottom:4px;}
+.si-desc{font-size:11px;color:var(--ink-3);line-height:1.55;}
+
+.pgrid{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px;}
+.pgrid-row{display:grid;grid-template-columns:170px 1fr;border-bottom:1px solid var(--line-lt);}
+.pgrid-row:last-child{border-bottom:none;}
+.pgrid-k{padding:13px 15px;font-size:11px;font-weight:800;color:var(--ink-3);border-right:1px solid var(--line-lt);background:var(--paper);display:flex;align-items:flex-start;}
+.pgrid-v{padding:13px 15px;font-size:13px;color:var(--ink-2);line-height:1.7;}
+
+/* CHANNEL READINESS CARD */
+.chx{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px;box-shadow:0 1px 2px rgba(11,16,32,.03);}
+.chx-h{padding:18px 24px;display:flex;align-items:center;gap:13px;background:linear-gradient(180deg,#fbfcfe,#fff);border-bottom:1px solid var(--line);}
+.chx-h .ix{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.chx-h .tt{font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.3px;}
+.chx-h .rate{margin-left:auto;font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-t);padding:6px 13px;border-radius:22px;}
+.chx-grid{display:grid;grid-template-columns:1fr 1fr;}
+.chx-cell{padding:18px 24px;}
+.chx-cell:first-child{border-right:1px solid var(--line);}
+.chx-cell .ph{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.chx-cell.now .ph{color:var(--green);}
+.chx-cell.aft .ph{color:var(--accent);}
+.chx-cell .ph .chip{font-size:9px;padding:2px 7px;border-radius:12px;}
+.chx-cell.now .ph .chip{background:var(--green-t);color:var(--green);}
+.chx-cell.aft .ph .chip{background:var(--accent-t);color:var(--accent);}
+.chx-li{display:flex;gap:9px;align-items:flex-start;margin-bottom:9px;font-size:12.5px;color:var(--ink-2);line-height:1.6;}
+.chx-li:last-child{margin-bottom:0;}
+.chx-li .m{flex-shrink:0;font-weight:800;}
+.chx-cell.now .chx-li .m{color:var(--green);}
+.chx-cell.aft .chx-li .m{color:var(--accent);}
+.chx-li b{color:var(--ink);}
+
+/* FORMULA */
+.formula{background:linear-gradient(135deg,#0B1228,#15224a);color:#EAF0FF;border-radius:14px;padding:26px 26px;margin-bottom:14px;text-align:center;line-height:2.1;}
+.formula .fm{font-size:clamp(14px,1.8vw,18px);font-weight:700;}
+.formula .v1{color:#7FA8FF;}.formula .v2{color:#FCD34D;}.formula .v3{color:#6EE7B7;}
+.formula .small{display:block;font-size:11.5px;color:#9FB2D6;margin-top:9px;}
+
+/* TEAM */
+.team{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px;}
+.team-h{padding:15px 22px;display:flex;align-items:center;gap:11px;}
+.team-h .tg{font-size:15px;font-weight:800;color:#fff;letter-spacing:-.2px;}
+.team-h .sf{font-size:11px;font-weight:600;color:rgba(255,255,255,.8);}
+.team-h.lg{background:linear-gradient(135deg,#7C3AED,#6d28d9);}
+.team-h.ax{background:linear-gradient(135deg,#1246E6,#3B6BFF);}
+.team-h.sl{background:linear-gradient(135deg,#0F766E,#0d6b63);}
+.team-h.ops{background:linear-gradient(135deg,#0E9F6E,#0b8059);}
+.team-h.fin{background:linear-gradient(135deg,#C2780C,#a9690b);}
+.team-h.exec{background:linear-gradient(135deg,#0B1020,#243049);}
+.team-h .pr{margin-left:auto;font-size:10px;font-weight:800;background:rgba(255,255,255,.22);color:#fff;padding:4px 11px;border-radius:20px;}
+.team-b{padding:4px 22px 14px;}
+.team-b table thead th{border-bottom:1px solid var(--line);}
+
+.fn{font-size:11px;color:var(--ink-4);margin-top:9px;padding-left:2px;line-height:1.7;}
+
+.doc-footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.doc-footer-l{font-size:11px;color:var(--ink-4);line-height:1.85;}
+
+@media(max-width:880px){
+  .wrap{padding:0 16px 80px;}
+  .cover{padding:38px 26px;}
+  .timeline,.three-col{grid-template-columns:1fr;}
+  .split,.two-col,.chx-grid{grid-template-columns:1fr;}
+  .chx-cell:first-child{border-right:none;border-bottom:1px solid var(--line);}
+  .steps-inline{flex-direction:column;}
+  .si{border-right:none;border-bottom:1px solid var(--line);}
+  .si:last-child{border-bottom:none;}
+  .pgrid-row{grid-template-columns:120px 1fr;}
+  .tl-col{border-right:none;border-bottom:1px solid var(--line);}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="header-logo">NE능률 · 자사몰 직거래 3대 과제</div>
+    <div class="header-meta">실행 준비 보고 &nbsp;·&nbsp; 2026.06 &nbsp;·&nbsp; 디지털마케팅팀</div>
+  </div>
+</header>
+
+<nav class="tabnav">
+  <div class="tabnav-inner">
+    <button class="tn on" onclick="go('p0',this)">표지·요약</button>
+    <button class="tn" onclick="go('p1',this)"><span class="tn-num">01</span> 뉴스텍 이전 (NOW)</button>
+    <button class="tn" onclick="go('p2',this)"><span class="tn-num">02</span> 뉴스텍 이후 (AFTER)</button>
+    <button class="tn" onclick="go('p3',this)"><span class="tn-num">03</span> 3대 과제 준비현황</button>
+    <button class="tn" onclick="go('p4',this)"><span class="tn-num">04</span> 핵심 설계</button>
+    <button class="tn" onclick="go('p5',this)"><span class="tn-num">05</span> 팀별 R&amp;R·일정</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ════════ P0 표지·요약 ════════ -->
+<div id="p0" class="panel on">
+  <div class="cover">
+    <div class="cover-in">
+      <div class="cv-kicker">Executive Brief · Direct-to-Customer Commerce</div>
+      <div class="cv-title">자사몰 직거래 3대 과제,<br><span class="hl">뉴스텍 이전과 이후를</span><br>모두 준비했습니다</div>
+      <div class="cv-sub">대표님 품의가 완료된 3대 과제를 곧바로 실행에 옮기기 위한 준비 상태 보고입니다.
+      핵심은 단 하나 — <strong style="color:#EAF0FF;">개발(뉴스텍)이 끝나길 기다리지 않고, '지금 당장'과 '개편 이후' 두 국면을 모두 준비했는가.</strong> 결론은 "예"입니다.</div>
+      <div class="cv-badges">
+        <span class="badge stamp"><span class="dot"></span>대표 품의 완료</span>
+        <span class="badge"><span class="dot"></span>학원 · 유통 · 서점 3대 과제</span>
+        <span class="badge"><span class="dot"></span>이전: 즉시 실행 체계</span>
+        <span class="badge"><span class="dot"></span>이후: 시스템 완성(9월)</span>
+      </div>
+    </div>
+    <div class="cv-meta">
+      <span>작성 <b>디지털마케팅팀 김동범</b></span>
+      <span>법적 근거 <b>법무법인 민후 검토(2026.6.18)</b></span>
+      <span>자사몰 <b>nebuildandgrow.co.kr · NE BOOKS</b></span>
+    </div>
+  </div>
+
+  <div class="statement">
+    <div class="q">결론 한 줄</div>
+    <div class="a">품의된 3대 과제는 <em>뉴스텍 개편을 기다리지 않고 지금 바로 실행</em>할 수 있으며, 개편 시점에는 <em>수동 운영을 시스템으로 완성</em>하도록 설계까지 끝나 있습니다.</div>
+  </div>
+
+  <div class="sec-lbl"><span class="n">A.</span> 두 국면, 끊김 없는 실행 타임라인</div>
+  <div class="timeline">
+    <div class="tl-col now">
+      <div class="ph">PHASE 1 · 지금 (개발 0)</div>
+      <div class="ti">뉴스텍 이전</div>
+      <div class="td">네이버폼 약정 + 사업자 확인 + 수동 할인으로 3대 채널 직거래 즉시 가동. 법무법인 검토로 적법성 확보.</div>
+    </div>
+    <div class="tl-col mid">
+      <div class="ph">PHASE 2 · 7~9월</div>
+      <div class="ti">개편 준비</div>
+      <div class="td">AX팀이 '자동 할인 엔진'과 '학원 링크공유'를 뉴스텍에 구현. 세일즈팀 거래처 전환, 재무 단가 확정 병행.</div>
+    </div>
+    <div class="tl-col aft">
+      <div class="ph">PHASE 3 · 9월 말~</div>
+      <div class="ti">뉴스텍 이후</div>
+      <div class="td">사업자 자동 인증·공급율/할인율 자동 적용·학원 링크공유 가동 → 수동 운영 종료, 전국·전 채널 확대.</div>
+    </div>
+  </div>
+
+  <div class="sec-lbl"><span class="n">B.</span> 준비 완료 현황 — 이전 vs 이후</div>
+  <div class="split">
+    <div class="sp-card">
+      <div class="sp-h now"><span class="tag">NOW · 뉴스텍 이전</span><span class="ht">개발 없이 즉시 실행</span></div>
+      <div class="sp-b">
+        <div class="li"><div class="mk done">✓</div><div class="tx"><b>네이버폼 약정</b>으로 계약 성립·증빙 (법무법인 검토 완료)</div></div>
+        <div class="li"><div class="mk done">✓</div><div class="tx"><b>사업자 확인</b>(국세청 진위·휴폐업 조회) 절차 표준화</div></div>
+        <div class="li"><div class="mk done">✓</div><div class="tx">자사몰 계정에 <b>공급율 수동 적용</b>(주 1회 일괄·2인 확인)</div></div>
+        <div class="li"><div class="mk done">✓</div><div class="tx">세금계산서·결제이력으로 <b>B2B 증빙 패키지</b> 보관</div></div>
+        <div class="li"><div class="mk done">✓</div><div class="tx">3대 채널 공통 <b>2단계 계약</b>(네이버폼→정식계약서) 준비</div></div>
+      </div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-h aft"><span class="tag">AFTER · 뉴스텍 이후</span><span class="ht">시스템으로 완성</span></div>
+      <div class="sp-b">
+        <div class="li"><div class="mk wait">◐</div><div class="tx"><b>사업자 회원가입 + 진위확인 API</b> 자동화 (설계 완료)</div></div>
+        <div class="li"><div class="mk wait">◐</div><div class="tx"><b>고객군별 공급율 · 제품별 할인율 자동 적용</b> 엔진</div></div>
+        <div class="li"><div class="mk wait">◐</div><div class="tx"><b>폐쇄몰</b> — B2B가는 사업자회원에게만 노출</div></div>
+        <div class="li"><div class="mk wait">◐</div><div class="tx"><b>학원→학생 링크공유·직접결제·정산</b>(학원법 리스크 차단)</div></div>
+        <div class="li"><div class="mk wait">◐</div><div class="tx">증빙 자동 패키징 · 영업자 코드 실적 자동 집계</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="fn">✓ 준비완료(즉시 가능) &nbsp;·&nbsp; ◐ 설계완료(개발 대기) — 상세는 [01][02] 탭, 채널별은 [03] 탭.</p>
+
+  <div class="sec-lbl"><span class="n">C.</span> 3대 과제 한눈에</div>
+  <div class="three-col">
+    <div class="block"><div class="block-head">과제 1 · 학원 직거래</div><p style="font-size:13px;color:var(--ink-2);line-height:1.85;">공급율 <strong>70%</strong>(정가 30%↓). 이전: 네이버폼+수동할인. 이후: <strong>학생 구매 링크공유</strong>로 학원법 리스크까지 차단.</p></div>
+    <div class="block"><div class="block-head">과제 2 · 유통 도도매 전환</div><p style="font-size:13px;color:var(--ink-2);line-height:1.85;">공급율 <strong>67%</strong>. 본사→지사→ELT총판 3단계를 직발주로. 연 최대 <strong>20억</strong>(2026 테스트). 정식계약서 우선.</p></div>
+    <div class="block"><div class="block-head">과제 3 · 서점 직거래 전환</div><p style="font-size:13px;color:var(--ink-2);line-height:1.85;">공급율 <strong>67%</strong>. 소지역 지사 해지(고흥 파일럿). 서점 본사 직거래 선전환 → 채권 축소·고정비 절감.</p></div>
+  </div>
+</div>
+
+<!-- ════════ P1 뉴스텍 이전 ════════ -->
+<div id="p1" class="panel">
+  <div class="t-intro">
+    <div class="eyebrow">Phase 1 · NOW</div>
+    <h2>뉴스텍 이전 — 개발 없이 즉시 실행하는 체계</h2>
+    <p class="sub">현 자사몰은 개인고객 가입 구조이고 NE BOOKS는 개편 중입니다. 따라서 신규 개발에 의존하지 않는 <strong>운영형 실행 체계</strong>를 갖췄습니다. 핵심은 네이버폼 약정 + 사업자 확인 + 수동 할인입니다.</p>
+  </div>
+
+  <div class="sec-lbl"><span class="n">01-1</span> 즉시 실행 프로세스</div>
+  <div class="steps-inline">
+    <div class="si"><div class="si-n">1</div><div class="si-title">방문·안내</div><div class="si-desc">세일즈팀<br>안내문+QR 전달</div></div>
+    <div class="si"><div class="si-n">2</div><div class="si-title">네이버폼 신청</div><div class="si-desc">사업자정보+동의<br>+자사몰 ID</div></div>
+    <div class="si"><div class="si-n">3</div><div class="si-title">자격 검증</div><div class="si-desc">국세청 진위<br>·휴폐업 조회</div></div>
+    <div class="si"><div class="si-n">4</div><div class="si-title">할인 수동 적용</div><div class="si-desc">계정에 공급율<br>주 1회 일괄</div></div>
+    <div class="si"><div class="si-n">5</div><div class="si-title">거래·증빙</div><div class="si-desc">결제이력+<br>세금계산서</div></div>
+  </div>
+  <p class="fn">할인 적용 일정: 매주 월~금 접수 → 다음 주 월요일 오후 3시 일괄 검토·승인·적용(완료 이메일 통지).</p>
+
+  <div class="sec-lbl"><span class="n">01-2</span> 무엇이 준비되어 있나</div>
+  <div class="two-col">
+    <div class="block">
+      <div class="block-head">계약 — 네이버폼 약정 (법무법인 검토 완료)</div>
+      <p style="font-size:13px;color:var(--ink-2);line-height:1.85;">B2B 물품공급계약은 형식 강행규정이 없어 <strong>청약·승낙 합치로 성립</strong>. 사업자등록증 확인 + 네이버폼 약정 + 세금계산서로 성립·증빙이 가능합니다(질의3). 핵심 거래조건은 신청서 상단 안내문에 고정 명시.</p>
+    </div>
+    <div class="block">
+      <div class="block-head">동의 항목 — 리스크 사전 차단</div>
+      <p style="font-size:13px;color:var(--ink-2);line-height:1.85;">도서정가제 준수의무, 온라인 재판매 금지, 사용범위 제한, 비매품 취급, 유효기간·폐업 고지의무, 양도·명의대여 금지를 <strong>항목별 동의</strong>로 구성(질의2·4·6 반영).</p>
+    </div>
+  </div>
+  <div class="pgrid">
+    <div class="pgrid-row"><div class="pgrid-k">계약 구조</div><div class="pgrid-v"><strong>2단계</strong> — ⓐ 네이버폼 약정(즉시) → ⓑ 정식 공급계약서(대형·지속·고액 거래처, 위약금·손해배상 포함)</div></div>
+    <div class="pgrid-row"><div class="pgrid-k">자격 검증</div><div class="pgrid-v">국세청 사업자등록 상태조회로 진위·휴폐업 확인 → 승인/보류 (체크리스트 운영)</div></div>
+    <div class="pgrid-row"><div class="pgrid-k">할인 적용</div><div class="pgrid-v">현 자사몰 계정에 공급율 <strong>수동 부여</strong> · 주 1회 일괄 · <strong>2인 확인(검증자 ≠ 적용자)</strong> · 기록대장</div></div>
+    <div class="pgrid-row"><div class="pgrid-k">증빙·정산</div><div class="pgrid-v">네이버폼 응답·사업자등록증·세금계산서·결제이력을 거래처별 보존 폴더로 일원화</div></div>
+    <div class="pgrid-row"><div class="pgrid-k">사후 관리</div><div class="pgrid-v">온라인 재유통 모니터링, 폐업·양도 적발 시 할인 회수·계정 정지(약정 동의 근거)</div></div>
+  </div>
+
+  <div class="note ok">
+    <strong>한 줄 요약 — 이전(NOW)</strong>
+    개발 없이도 오늘 바로 시작할 수 있습니다. 네이버폼 약정이 계약을, 국세청 조회가 자격을, 수동 할인이 가격을, 세금계산서가 증빙을 해결합니다.
+  </div>
+</div>
+
+<!-- ════════ P2 뉴스텍 이후 ════════ -->
+<div id="p2" class="panel">
+  <div class="t-intro">
+    <div class="eyebrow">Phase 3 · AFTER</div>
+    <h2>뉴스텍 이후 — 수동 운영을 시스템으로 완성</h2>
+    <p class="sub">9월 말 NE BOOKS 개편 시점에 두 가지 핵심 기능을 탑재하면, 이전 단계의 수동 운영이 자동화되고 학원법 리스크까지 구조적으로 차단됩니다. 설계는 이미 완료되어 AX팀이 바로 착수 가능합니다.</p>
+  </div>
+
+  <div class="sec-lbl"><span class="n">02-1</span> 탑재할 핵심 기능 2가지</div>
+  <div class="two-col">
+    <div class="block">
+      <div class="block-head">핵심 ① 자동 할인 엔진</div>
+      <p style="font-size:13px;color:var(--ink-2);line-height:1.85;margin-bottom:10px;">사업자 확인 후 고객군 등급을 부여하고, <strong>고객군별 공급율 × 제품별 할인율</strong>을 결제 시 자동 계산합니다. 수동 부여·일괄 배치가 사라집니다.</p>
+      <p style="font-size:12.5px;color:var(--ink-3);line-height:1.8;">→ 회원 유형 분리, 진위확인 API, 등급-공급율 매핑, 할인율 매트릭스, 폐쇄몰 가격노출 제어.</p>
+    </div>
+    <div class="block">
+      <div class="block-head">핵심 ② 학원 → 학생 링크공유</div>
+      <p style="font-size:13px;color:var(--ink-2);line-height:1.85;margin-bottom:10px;">학원은 <strong>링크만 공유</strong>, 학부모가 직접 결제, NE능률이 배송·정산. 학원이 교재비를 만지지 않아 <strong>학원법(제17조) 리스크가 구조적으로 차단</strong>됩니다.</p>
+      <p style="font-size:12.5px;color:var(--ink-3);line-height:1.8;">→ 파트너 페이지, 반별 링크생성, 직접결제, 알림톡, 학원 배송지, 수수료 정산.</p>
+    </div>
+  </div>
+
+  <div class="sec-lbl"><span class="n">02-2</span> 자동화 전후 비교</div>
+  <div class="block">
+    <table>
+      <thead><tr><th>항목</th><th>이전 (NOW · 수동)</th><th>이후 (AFTER · 자동)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>사업자 인증</strong></td><td>담당자가 국세청 수동 조회</td><td>가입 시 진위확인 API 자동 판정</td></tr>
+        <tr><td><strong>공급율 적용</strong></td><td>계정에 수동 부여·주 1회 일괄</td><td>등급별 자동 매핑·실시간</td></tr>
+        <tr><td><strong>제품별 할인</strong></td><td>건별 수기 조정</td><td>"고객군×제품군" 매트릭스 자동</td></tr>
+        <tr><td><strong>가격 노출</strong></td><td>개인계정 노출 위험</td><td>폐쇄몰 — 사업자회원만 노출</td></tr>
+        <tr><td><strong>학원→학생</strong></td><td>(미지원)</td><td>링크공유·직접결제·수수료 정산</td></tr>
+        <tr><td><strong>증빙·실적</strong></td><td>폴더 수동 정리</td><td>거래처별 자동 패키징·코드 집계</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note accent">
+    <strong>왜 현 자사몰이 아니라 뉴스텍에 넣는가</strong>
+    현 자사몰은 개인고객 가입 구조라 B2B 기능 추가 여력이 제한적이고, NE BOOKS가 개편(뉴스텍) 중이라 별도 개발을 병행하는 것은 비효율·중복입니다. <strong>9월 말 개편 요건에 위 기능을 포함</strong>하는 것이 가장 합리적입니다.
+  </div>
+</div>
+
+<!-- ════════ P3 3대 과제 준비현황 ════════ -->
+<div id="p3" class="panel">
+  <div class="t-intro">
+    <div class="eyebrow">Section 03</div>
+    <h2>3대 과제별 — 이전·이후 준비현황</h2>
+    <p class="sub">학원·유통·서점 각 과제가 '지금(NOW)'과 '개편 이후(AFTER)' 두 국면에서 각각 어떻게 준비되어 있는지 정리했습니다.</p>
+  </div>
+
+  <!-- 과제 1 -->
+  <div class="chx">
+    <div class="chx-h"><div class="ix">1</div><div class="tt">학원 직거래</div><div class="rate">공급율 70% · 정가 30%↓</div></div>
+    <div class="chx-grid">
+      <div class="chx-cell now">
+        <div class="ph">NOW · 뉴스텍 이전 <span class="chip">즉시</span></div>
+        <div class="chx-li"><span class="m">✓</span><span>네이버폼 약정 + 사업자 확인 + <b>수동 할인 70%</b> 적용</span></div>
+        <div class="chx-li"><span class="m">✓</span><span>학생 재판매 <b>도서정가제 15% 한도</b> 동의항목 반영</span></div>
+        <div class="chx-li"><span class="m">✓</span><span>세일즈팀 방문·QR·영업자 코드 운영</span></div>
+      </div>
+      <div class="chx-cell aft">
+        <div class="ph">AFTER · 뉴스텍 이후 <span class="chip">설계완료</span></div>
+        <div class="chx-li"><span class="m">◐</span><span>사업자 가입·자동 할인 적용</span></div>
+        <div class="chx-li"><span class="m">◐</span><span><b>학생 구매 링크공유</b>·직접결제·수수료 정산</span></div>
+        <div class="chx-li"><span class="m">◐</span><span>교재비 미수납 → <b>학원법 리스크 차단</b></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 과제 2 -->
+  <div class="chx">
+    <div class="chx-h"><div class="ix">2</div><div class="tt">유통 도도매 전환 (지사·ELT 총판)</div><div class="rate">공급율 67% · 협의</div></div>
+    <div class="chx-grid">
+      <div class="chx-cell now">
+        <div class="ph">NOW · 뉴스텍 이전 <span class="chip">즉시</span></div>
+        <div class="chx-li"><span class="m">✓</span><span>도도매 거래처 <b>리스트업·전환 협의</b> 개시</span></div>
+        <div class="chx-li"><span class="m">✓</span><span>지사 전용 네이버폼 약정+세금계산서로 <b>직발주(67%)</b></span></div>
+        <div class="chx-li"><span class="m">✓</span><span>고액·지속 거래처 <b>정식 공급계약서</b> 우선 적용</span></div>
+      </div>
+      <div class="chx-cell aft">
+        <div class="ph">AFTER · 뉴스텍 이후 <span class="chip">설계완료</span></div>
+        <div class="chx-li"><span class="m">◐</span><span>유통 등급·공급율 <b>자동 적용</b></span></div>
+        <div class="chx-li"><span class="m">◐</span><span>폐쇄몰 가격노출 제어로 <b>재유통 통제</b></span></div>
+        <div class="chx-li"><span class="m">◐</span><span>월별 정산·증빙 자동 패키징</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 과제 3 -->
+  <div class="chx">
+    <div class="chx-h"><div class="ix">3</div><div class="tt">서점 직거래 전환 (소지역 지사 해지)</div><div class="rate">공급율 67% · 협의</div></div>
+    <div class="chx-grid">
+      <div class="chx-cell now">
+        <div class="ph">NOW · 뉴스텍 이전 <span class="chip">즉시</span></div>
+        <div class="chx-li"><span class="m">✓</span><span><b>고흥 파일럿</b> — 서점 본사 직거래 계약 선전환</span></div>
+        <div class="chx-li"><span class="m">✓</span><span>본사 직배송(3만원↑ 무료)·월별 세금계산서</span></div>
+        <div class="chx-li"><span class="m">✓</span><span>서점 전환 완료 후 <b>지사 계약 종료</b> 절차</span></div>
+      </div>
+      <div class="chx-cell aft">
+        <div class="ph">AFTER · 뉴스텍 이후 <span class="chip">설계완료</span></div>
+        <div class="chx-li"><span class="m">◐</span><span>서점 등급 자동 공급율 적용</span></div>
+        <div class="chx-li"><span class="m">◐</span><span>직배송·정산 시스템화</span></div>
+        <div class="chx-li"><span class="m">◐</span><span>2027 6개 지역(속초·거창·남해·남원·제천·논산) 확대</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>채널 공통</strong>
+    이전 단계는 <strong>네이버폼 약정 + 수동 운영</strong>으로 동일하게 즉시 가동, 이후 단계는 <strong>뉴스텍 자동 할인 엔진</strong>으로 수렴됩니다. 학원만 추가로 '링크공유' 기능이 붙습니다.
+  </div>
+</div>
+
+<!-- ════════ P4 핵심 설계 ════════ -->
+<div id="p4" class="panel">
+  <div class="t-intro">
+    <div class="eyebrow">Section 04</div>
+    <h2>핵심 설계 — 공급율·할인율 & 링크공유</h2>
+    <p class="sub">뉴스텍에 탑재할 두 엔진의 설계입니다. "누가 사느냐(고객군)"와 "무엇을 사느냐(제품)"로 가격이 자동 결정되고, 학원은 링크만 공유합니다.</p>
+  </div>
+
+  <div class="sec-lbl"><span class="n">04-1</span> 가격 자동 산정 공식</div>
+  <div class="formula">
+    <div class="fm">최종 공급가 = 정가 × <span class="v1">[고객군 공급율]</span> × ( 1 − <span class="v2">[제품별 할인율]</span> )</div>
+    <span class="small">정가 12,000원 · 학원 70% · 주력신간 0% → <span class="v3">8,400원</span> &nbsp;|&nbsp; 정가 12,000원 · 유통 67% · 구간 5% → <span class="v3">≈ 7,638원</span></span>
+  </div>
+  <div class="two-col">
+    <div class="block">
+      <div class="block-head">① 고객군별 공급율 (정책표 · 안)</div>
+      <table>
+        <thead><tr><th>고객군</th><th>공급율</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td><strong>학원</strong></td><td><span class="pill hi">70%</span></td><td>학생 재판매 15% 한도</td></tr>
+          <tr><td><strong>유통(도도매)</strong></td><td><span class="pill hi">67%</span></td><td>최소발주·정산 협의</td></tr>
+          <tr><td><strong>서점</strong></td><td><span class="pill hi">67%</span></td><td>온라인서점 방어선</td></tr>
+          <tr><td>개인</td><td><span class="pill">정가</span></td><td>15% 한도 할인만</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="block">
+      <div class="block-head">② 제품별 추가 할인율 (예시안)</div>
+      <table>
+        <thead><tr><th>제품군</th><th>추가 할인</th><th>의도</th></tr></thead>
+        <tbody>
+          <tr><td>주력 신간</td><td>+0%</td><td>마진 보전</td></tr>
+          <tr><td>스테디</td><td>+0~3%</td><td>물량 인센티브</td></tr>
+          <tr><td>구간·재고</td><td>+5~10%</td><td>재고 회전</td></tr>
+          <tr><td>디지털 부가</td><td>이벤트 무료</td><td>유입 유인</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="fn">※ 공급율 67·70은 「직영몰 운영정책 v3.1」 기준. 제품별 할인율 수치는 구조 예시이며 상품기획·재무 확정 대상. 시스템은 "고객군×제품군" 셀 값 입력만으로 자동 적용.</p>
+
+  <div class="sec-lbl"><span class="n">04-2</span> 학원 → 학생 링크공유 (뉴스텍)</div>
+  <div class="steps-inline">
+    <div class="si"><div class="si-n">1</div><div class="si-title">교재 선택</div><div class="si-desc">학원 반별<br>링크 생성</div></div>
+    <div class="si"><div class="si-n">2</div><div class="si-title">링크 공유</div><div class="si-desc">단톡방<br>공유</div></div>
+    <div class="si"><div class="si-n">3</div><div class="si-title">직접 결제</div><div class="si-desc">학부모<br>본인 결제</div></div>
+    <div class="si"><div class="si-n">4</div><div class="si-title">알림톡</div><div class="si-desc">주문확인<br>자동 발송</div></div>
+    <div class="si"><div class="si-n">5</div><div class="si-title">학원 배송</div><div class="si-desc">학원=<br>배송지</div></div>
+    <div class="si"><div class="si-n">6</div><div class="si-title">수수료 정산</div><div class="si-desc">학원<br>월 정산</div></div>
+  </div>
+  <div class="three-col">
+    <div class="note ok" style="margin:0;"><strong>학원법(제17조)</strong>학원은 링크만, 교재비 미수납 → 리스크 차단</div>
+    <div class="note ok" style="margin:0;"><strong>개인정보보호법</strong>학부모 직접 입력 → 제3자 제공 불필요</div>
+    <div class="note ok" style="margin:0;"><strong>전자상거래·정보통신망</strong>NE능률이 판매자, 본인번호=수신동의</div>
+  </div>
+
+  <div class="sec-lbl"><span class="n">04-3</span> 법적 근거 (요점)</div>
+  <div class="block">
+    <table>
+      <thead><tr><th style="width:90px;">구분</th><th>핵심 결론</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill g">B2B 도매</span></td><td>본사→사업자 70/67% 도매는 <strong>도서정가제 적용 밖</strong> (질의1)</td></tr>
+        <tr><td><span class="pill a">소매</span></td><td>학원·서점→학생 판매는 <strong>15% 이내(직접할인 10% 이내)</strong>, 책임은 판매자 귀속 (질의2)</td></tr>
+        <tr><td><span class="pill hi">계약</span></td><td>네이버폼+사업자등록증+세금계산서로 <strong>성립·증빙 가능</strong> (질의3)</td></tr>
+        <tr><td><span class="pill r">주의</span></td><td><strong>"85% 이상" 요건만</strong> 부과, 특정가 강제는 재판매가격유지행위 소지 (법무 확인)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fn">근거: 법무법인 민후 의견서(260618) · 출판법 제22조·제28조 · 공정거래법 제46조 · 대법원 2019마5464.</p>
+</div>
+
+<!-- ════════ P5 팀별 R&R ════════ -->
+<div id="p5" class="panel">
+  <div class="t-intro">
+    <div class="eyebrow">Section 05</div>
+    <h2>팀별 R&amp;R 및 일정</h2>
+    <p class="sub">품의 완료 과제의 실행을 위한 팀별 역할입니다. 이전(NOW) 즉시 실행과 이후(AFTER) 시스템 완성을 구분했습니다. 우선순위: <span class="pill r">선행</span> · <span class="pill a">병행</span> · <span class="pill g">상시</span>.</p>
+  </div>
+
+  <div class="team">
+    <div class="team-h lg"><div class="tg">법무팀</div><div class="sf">· 법적 검토</div><div class="pr">선행</div></div>
+    <div class="team-b">
+      <table>
+        <thead><tr><th style="width:54px;">No</th><th>요청사항</th><th style="width:80px;">시점</th></tr></thead>
+        <tbody>
+          <tr><td>L-1</td><td>네이버폼 동의항목의 <strong>계약 구속력</strong> 인정 여부 및 제출자 진정성립 보강장치</td><td><span class="pill r">선행</span></td></tr>
+          <tr><td>L-2</td><td>동의문구 정밀화 — "정가 15% 이내 할인"이 <strong>직접할인 10%+경제상이익 15%</strong> 구조와 부합하는지</td><td><span class="pill r">선행</span></td></tr>
+          <tr><td>L-3</td><td><strong>재판매가격유지행위</strong> 저촉 여부("85% 이상" 요건, 공정거래법 제46조·출판저작물 예외)</td><td><span class="pill r">선행</span></td></tr>
+          <tr><td>L-4</td><td>정식 공급계약서 검토 — 위약금(공급가 2배)·즉시해지, 채널별 차이 반영</td><td><span class="pill a">병행</span></td></tr>
+          <tr><td>L-5</td><td>링크공유 모델 — 학원법 회피 구조 유효성, 제휴계약·통신판매업 정비 항목 충분성</td><td><span class="pill a">병행</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="team">
+    <div class="team-h ax"><div class="tg">AX팀</div><div class="sf">· 뉴스텍 개발</div><div class="pr">~9월 개편</div></div>
+    <div class="team-b">
+      <table>
+        <thead><tr><th style="width:54px;">No</th><th>요청사항</th><th style="width:80px;">시점</th></tr></thead>
+        <tbody>
+          <tr><td>A-1</td><td><strong>사업자 회원가입 + 진위확인 API</strong> — 개인/사업자 분리, 국세청 연동</td><td><span class="pill a">~9월</span></td></tr>
+          <tr><td>A-2</td><td><strong>고객군별 공급율 엔진</strong> — 등급(학원/유통/서점)별 자동 매핑</td><td><span class="pill a">~9월</span></td></tr>
+          <tr><td>A-3</td><td><strong>제품별 할인율 매트릭스</strong> — "고객군×제품군" 관리자 설정·자동 계산</td><td><span class="pill a">~9월</span></td></tr>
+          <tr><td>A-4</td><td><strong>폐쇄몰/가격노출 제어</strong> — B2B가는 사업자회원만 노출</td><td><span class="pill a">~9월</span></td></tr>
+          <tr><td>A-5</td><td><strong>학원 링크공유 시스템</strong> — 파트너 페이지·링크생성·직접결제·알림톡·배송지·정산</td><td><span class="pill r">필수</span></td></tr>
+          <tr><td>A-6</td><td>영업자 코드 실적 집계 · 증빙 자동 패키징</td><td><span class="pill g">후속</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="team">
+    <div class="team-h sl"><div class="tg">세일즈팀</div><div class="sf">· 채널 전환 영업</div><div class="pr">~7월 착수</div></div>
+    <div class="team-b">
+      <table>
+        <thead><tr><th style="width:54px;">No</th><th>요청사항</th><th style="width:80px;">시점</th></tr></thead>
+        <tbody>
+          <tr><td>S-1</td><td>채널별 전환 대상 <strong>거래처 리스트업</strong> — 학원·유통 도도매·서점(소지역 7개)</td><td><span class="pill r">선행</span></td></tr>
+          <tr><td>S-2</td><td>유통·서점 <strong>전환 협의</strong> — 자사몰 전환 제안, 인센티브·최소발주</td><td><span class="pill a">병행</span></td></tr>
+          <tr><td>S-3</td><td>학원 방문·안내 — 안내문+QR 전달, 영업자 코드 부여</td><td><span class="pill g">상시</span></td></tr>
+          <tr><td>S-4</td><td>소지역 지사 해지 — 서점 선전환 후 지사 종료(고흥 파일럿)</td><td><span class="pill a">병행</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="team">
+    <div class="team-h ops"><div class="tg">서비스운영팀</div><div class="sf">· 운영·검증·정산 실무</div><div class="pr">즉시·상시</div></div>
+    <div class="team-b">
+      <table>
+        <thead><tr><th style="width:54px;">No</th><th>요청사항</th><th style="width:80px;">시점</th></tr></thead>
+        <tbody>
+          <tr><td>O-1</td><td>네이버폼 운영 — 접수·<strong>사업자 진위확인</strong>·승인/보류(체크리스트)</td><td><span class="pill g">즉시</span></td></tr>
+          <tr><td>O-2</td><td><strong>수동 할인 적용</strong> — 공급율 부여(주 1회 일괄)·2인 확인·기록대장</td><td><span class="pill g">즉시</span></td></tr>
+          <tr><td>O-3</td><td>증빙 관리 — 폼 응답·사업자등록증·세금계산서 보존 폴더 일원화</td><td><span class="pill g">상시</span></td></tr>
+          <tr><td>O-4</td><td>모니터링 — 온라인 재유통 감시, 폐업·양도 시 할인 회수·계정 정지</td><td><span class="pill g">상시</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="team">
+    <div class="team-h fin"><div class="tg">재무·정산팀</div><div class="sf">· 단가·정산 체계</div><div class="pr">~7월</div></div>
+    <div class="team-b">
+      <table>
+        <thead><tr><th style="width:54px;">No</th><th>요청사항</th><th style="width:80px;">시점</th></tr></thead>
+        <tbody>
+          <tr><td>F-1</td><td>채널별 <strong>공급율·제품별 할인율 단가 확정</strong> (정책표 수치)</td><td><span class="pill a">~7월</span></td></tr>
+          <tr><td>F-2</td><td>세금계산서 프로세스, 학원 제휴 <strong>수수료율·정산주기</strong> 확정</td><td><span class="pill a">~7월</span></td></tr>
+          <tr><td>F-3</td><td>직거래 전환 채권관리·정산 체계 정비</td><td><span class="pill a">병행</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="team">
+    <div class="team-h exec"><div class="tg">경영진 / 대표</div><div class="sf">· 품의 완료, 잔여 결정</div><div class="pr">승인</div></div>
+    <div class="team-b">
+      <table>
+        <thead><tr><th style="width:54px;">No</th><th>잔여 결정사항</th><th style="width:80px;">시점</th></tr></thead>
+        <tbody>
+          <tr><td>E-1</td><td>채널별 <strong>공급율 정책</strong> 최종 확정(재무 안 기반)</td><td><span class="pill a">~7월</span></td></tr>
+          <tr><td>E-2</td><td>뉴스텍 개편 <strong>기능 우선순위·예산</strong> 승인(자동 할인 엔진 + 링크공유)</td><td><span class="pill a">~7월</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="note accent" style="margin-top:8px;">
+    <strong>진행 순서</strong>
+    ① 법무팀 검토(L-1~3) + 서비스운영팀 파일럿(O-1~2) <strong>동시 시작</strong> → ② 세일즈팀 거래처 전환(S) + 재무 단가확정(F) → ③ AX팀 뉴스텍 기능 탑재(A, 9월) → ④ 법무 확정 후 전면 적용.
+  </div>
+</div>
+
+<div class="doc-footer">
+  <div class="doc-footer-l">
+    작성: 디지털마케팅팀 김동범 &nbsp;·&nbsp; 보고: 대표(품의 완료) / 협업: 법무팀·AX팀·세일즈팀·서비스운영팀·재무팀 &nbsp;·&nbsp; 2026.06<br>
+    근거자료: 법무법인 민후 검토의견서(260618) / 직영몰 운영정책 v3.1 / 학원파트너스 주문시스템 제안서 / 현장영업 자사몰.xlsx
+  </div>
+</div>
+
+</div>
+
+<script>
+function go(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tn').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  if(btn)btn.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
