@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NE능률 자사몰 직거래 3대 과제 — 뉴스텍 이전·이후 실행 준비 보고</title>
+<title>NE능률 자사몰 직거래 3대 과제 — 실행 대안 준비 보고</title>
 <style>
 :root{
   --ink:#0B1020; --ink-2:#3A4252; --ink-3:#6B7280; --ink-4:#9CA3AF;
@@ -42,15 +43,15 @@ body{font-family:'Pretendard','Malgun Gothic','맑은 고딕',Apple SD Gothic Ne
 @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
 
 /* ───── COVER ───── */
-.cover{position:relative;margin:32px 0 8px;border-radius:22px;overflow:hidden;background:radial-gradient(120% 140% at 85% 0%,var(--navy3) 0%,var(--navy2) 42%,var(--navy1) 100%);color:#EAF0FF;padding:54px 56px 48px;}
+.cover{position:relative;margin:32px 0 8px;border-radius:22px;overflow:hidden;background:radial-gradient(120% 140% at 85% 0%,var(--navy3) 0%,var(--navy2) 42%,var(--navy1) 100%);color:#EAF0FF;padding:48px 52px 44px;}
 .cover::after{content:'';position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(59,107,255,.45),transparent 62%);}
 .cover::before{content:'';position:absolute;left:-60px;bottom:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.22),transparent 62%);}
 .cover-in{position:relative;z-index:2;}
-.cv-kicker{font-size:11px;font-weight:800;letter-spacing:3px;color:#9FC0FF;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.cv-kicker{font-size:11px;font-weight:800;letter-spacing:3px;color:#9FC0FF;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px;}
 .cv-kicker::before{content:'';width:30px;height:2px;background:#5B86FF;border-radius:2px;}
-.cv-title{font-size:clamp(28px,4.4vw,50px);font-weight:900;line-height:1.14;letter-spacing:-1.2px;margin-bottom:22px;}
-.cv-title .hl{background:linear-gradient(120deg,#7FA8FF,#C4B5FD);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-.cv-sub{font-size:15.5px;color:#C3D0EC;line-height:1.85;max-width:680px;margin-bottom:30px;}
+.cv-title{font-size:clamp(21px,2.6vw,30px);font-weight:800;line-height:1.28;letter-spacing:-.5px;margin-bottom:18px;}
+.cv-title .hl{background:linear-gradient(120deg,#7FA8FF,#C4B5FD);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;}
+.cv-sub{font-size:14.5px;color:#C3D0EC;line-height:1.85;max-width:700px;margin-bottom:30px;}
 .cv-badges{display:flex;gap:10px;flex-wrap:wrap;}
 .badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:8px 15px;border-radius:30px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#EAF0FF;backdrop-filter:blur(4px);}
 .badge.stamp{background:linear-gradient(135deg,#0E9F6E,#0b8059);border-color:transparent;}
@@ -66,13 +67,13 @@ body{font-family:'Pretendard','Malgun Gothic','맑은 고딕',Apple SD Gothic Ne
 
 .t-intro{padding:44px 0 30px;border-bottom:1px solid var(--line);margin-bottom:8px;}
 .t-intro .eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
-.t-intro h2{font-size:clamp(22px,2.8vw,32px);font-weight:900;line-height:1.22;letter-spacing:-.6px;color:var(--ink);margin-bottom:14px;}
+.t-intro h2{font-size:clamp(20px,2.4vw,28px);font-weight:800;line-height:1.26;letter-spacing:-.4px;color:var(--ink);margin-bottom:14px;}
 .t-intro .sub{font-size:14.5px;color:var(--ink-3);max-width:760px;line-height:1.85;}
 
 /* BIG STATEMENT */
 .statement{margin:18px 0;background:var(--white);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:26px 30px;box-shadow:0 1px 2px rgba(11,16,32,.03);}
 .statement .q{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--accent);text-transform:uppercase;margin-bottom:10px;}
-.statement .a{font-size:clamp(17px,2vw,22px);font-weight:800;line-height:1.5;letter-spacing:-.3px;color:var(--ink);}
+.statement .a{font-size:clamp(16px,1.7vw,19px);font-weight:700;line-height:1.55;letter-spacing:-.2px;color:var(--ink);}
 .statement .a em{font-style:normal;color:var(--accent);}
 
 /* PHASE TIMELINE */
@@ -235,14 +236,14 @@ td strong{color:var(--ink);}
   <div class="cover">
     <div class="cover-in">
       <div class="cv-kicker">Executive Brief · Direct-to-Customer Commerce</div>
-      <div class="cv-title">자사몰 직거래 3대 과제,<br><span class="hl">뉴스텍 이전과 이후를</span><br>모두 준비했습니다</div>
-      <div class="cv-sub">대표님 품의가 완료된 3대 과제를 곧바로 실행에 옮기기 위한 준비 상태 보고입니다.
-      핵심은 단 하나 — <strong style="color:#EAF0FF;">개발(뉴스텍)이 끝나길 기다리지 않고, '지금 당장'과 '개편 이후' 두 국면을 모두 준비했는가.</strong> 결론은 "예"입니다.</div>
+      <div class="cv-title">자사몰 직거래 3대 과제<br><span class="hl">대안은 준비되어 있습니다</span></div>
+      <div class="cv-sub">대표님 품의가 완료된 3대 과제를, 개발(뉴스텍) 완료를 기다리지 않고 실행할 수 있도록
+      <strong style="color:#EAF0FF;">'지금 당장'과 '개편 이후' 두 국면의 실행 대안</strong>을 마련했습니다. 세부 정책·수치와 법적 검토는 확정 단계에 있습니다.</div>
       <div class="cv-badges">
         <span class="badge stamp"><span class="dot"></span>대표 품의 완료</span>
         <span class="badge"><span class="dot"></span>학원 · 유통 · 서점 3대 과제</span>
-        <span class="badge"><span class="dot"></span>이전: 즉시 실행 체계</span>
-        <span class="badge"><span class="dot"></span>이후: 시스템 완성(9월)</span>
+        <span class="badge"><span class="dot"></span>이전: 즉시 실행 대안</span>
+        <span class="badge"><span class="dot"></span>이후: 시스템 전환 설계</span>
       </div>
     </div>
     <div class="cv-meta">
@@ -253,8 +254,8 @@ td strong{color:var(--ink);}
   </div>
 
   <div class="statement">
-    <div class="q">결론 한 줄</div>
-    <div class="a">품의된 3대 과제는 <em>뉴스텍 개편을 기다리지 않고 지금 바로 실행</em>할 수 있으며, 개편 시점에는 <em>수동 운영을 시스템으로 완성</em>하도록 설계까지 끝나 있습니다.</div>
+    <div class="q">요지</div>
+    <div class="a">품의된 3대 과제는 <em>뉴스텍 개편을 기다리지 않고 지금부터 실행</em>할 수 있도록 운영 대안을 마련했고, 개편 시점에는 <em>수동 운영을 시스템으로 전환</em>하는 설계안까지 준비해 두었습니다.</div>
   </div>
 
   <div class="sec-lbl"><span class="n">A.</span> 두 국면, 끊김 없는 실행 타임라인</div>
@@ -276,7 +277,7 @@ td strong{color:var(--ink);}
     </div>
   </div>
 
-  <div class="sec-lbl"><span class="n">B.</span> 준비 완료 현황 — 이전 vs 이후</div>
+  <div class="sec-lbl"><span class="n">B.</span> 준비 현황 — 이전 vs 이후</div>
   <div class="split">
     <div class="sp-card">
       <div class="sp-h now"><span class="tag">NOW · 뉴스텍 이전</span><span class="ht">개발 없이 즉시 실행</span></div>
@@ -289,7 +290,7 @@ td strong{color:var(--ink);}
       </div>
     </div>
     <div class="sp-card">
-      <div class="sp-h aft"><span class="tag">AFTER · 뉴스텍 이후</span><span class="ht">시스템으로 완성</span></div>
+      <div class="sp-h aft"><span class="tag">AFTER · 뉴스텍 이후</span><span class="ht">시스템으로 전환</span></div>
       <div class="sp-b">
         <div class="li"><div class="mk wait">◐</div><div class="tx"><b>사업자 회원가입 + 진위확인 API</b> 자동화 (설계 완료)</div></div>
         <div class="li"><div class="mk wait">◐</div><div class="tx"><b>고객군별 공급율 · 제품별 할인율 자동 적용</b> 엔진</div></div>
@@ -356,7 +357,7 @@ td strong{color:var(--ink);}
 <div id="p2" class="panel">
   <div class="t-intro">
     <div class="eyebrow">Phase 3 · AFTER</div>
-    <h2>뉴스텍 이후 — 수동 운영을 시스템으로 완성</h2>
+    <h2>뉴스텍 이후 — 수동 운영을 시스템으로 전환</h2>
     <p class="sub">9월 말 NE BOOKS 개편 시점에 두 가지 핵심 기능을 탑재하면, 이전 단계의 수동 운영이 자동화되고 학원법 리스크까지 구조적으로 차단됩니다. 설계는 이미 완료되어 AX팀이 바로 착수 가능합니다.</p>
   </div>
 
